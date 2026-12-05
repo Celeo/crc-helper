@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CrcOverlay.Core/CrcOverlay.Core.csproj" />
+    <Project Path="src/CrcOverlay/CrcOverlay.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CrcOverlay.Core.Tests/CrcOverlay.Core.Tests.csproj" />
+  </Folder>
+</Solution>

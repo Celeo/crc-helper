@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "GRbrMv7iALg=",
+  "success": true,
+  "projectFilePath": "/home/matt/code/crc-helper/overlay/src/CrcOverlay.Core/CrcOverlay.Core.csproj",
+  "expectedPackageFiles": [
+    "/home/matt/.nuget/packages/microsoft.aspnetcore.app.ref/10.0.14/microsoft.aspnetcore.app.ref.10.0.14.nupkg.sha512"
+  ],
+  "logs": []
+}

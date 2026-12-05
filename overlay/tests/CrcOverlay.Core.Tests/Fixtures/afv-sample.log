@@ -1,0 +1,53 @@
+Fri Oct 30 20:02:37 2026: ATCRadioSimulation: XMIT XCVR ID:  22
+Fri Oct 30 20:02:37 2026: ATCRadioSimulation: XMIT XCVR ID:  23
+Fri Oct 30 20:02:37 2026: ATCRadioSimulation: XMIT XCVR ID:  24
+Fri Oct 30 20:02:37 2026: ATCRadioSimulation: XMIT XCVR ID:  25
+Fri Oct 30 20:02:37 2026: ATCRadioSimulation: XMIT XCVR ID:  26
+Fri Oct 30 20:02:37 2026: ATCRadioSimulation: XMIT XCVR ID:  27
+Fri Oct 30 20:02:37 2026: ATCRadioSimulation: XMIT XCVR ID:  28
+Fri Oct 30 20:02:37 2026: ATCRadioSimulation: XMIT XCVR ID:  29
+Fri Oct 30 20:02:37 2026: ATCRadioSimulation: XMIT XCVR ID:  30
+Fri Oct 30 20:02:37 2026: ATCRadioSimulation: XMIT XCVR ID:  31
+Fri Oct 30 20:02:37 2026: ATCRadioSimulation: XMIT XCVR ID:  32
+Fri Oct 30 20:02:37 2026: ATCRadioSimulation: XMIT XCVR ID:  33
+Fri Oct 30 20:02:37 2026: ATCRadioSimulation: XMIT XCVR ID:  34
+Fri Oct 30 20:02:37 2026: ATCRadioSimulation: XMIT XCVR ID:  35
+Fri Oct 30 20:02:37 2026: ATCRadioSimulation: XMIT XCVR ID:  36
+Fri Oct 30 20:02:37 2026: ATCRadioSimulation: XMIT XCVR ID:  37
+Fri Oct 30 20:02:37 2026: ATCRadioSimulation: StationRxBegin event: 128325000: SWA3878
+Fri Oct 30 20:02:37 2026: ATCRadioSimulation: FrequencyRxBegin event: 128325000
+Fri Oct 30 20:02:37 2026: ATCRadioSimulation: StationRxBegin event: 128325000: SWA4163
+Fri Oct 30 20:02:37 2026: ATCRadioSimulation: StationRxBegin event: 128325000: DAL45K
+Fri Oct 30 20:02:37 2026: ATCRadioSimulation: StationRxBegin event: 128325000: DAL1978
+Fri Oct 30 20:02:38 2026: ATCRadioSimulation: StationRxEnd event: 128325000: DAL45K
+Fri Oct 30 20:02:38 2026: ATCRadioSimulation: StationRxEnd event: 128325000: SWA3878
+Fri Oct 30 20:02:38 2026: ATCRadioSimulation: StationRxEnd event: 128325000: SWA4163
+Fri Oct 30 20:02:39 2026: ATCRadioSimulation: StationRxBegin event: 128325000: SKW2077
+Fri Oct 30 20:02:39 2026: ATCRadioSimulation: StationRxEnd event: 128325000: DAL1978
+Fri Oct 30 20:02:39 2026: ATCRadioSimulation: StationRxEnd event: 128325000: SKW2077
+Fri Oct 30 20:02:40 2026: ATCRadioSimulation: FrequencyRxEnd event: 128325000
+Fri Oct 30 20:02:40 2026: ATCRadioSimulation: StationRxBegin event: 128325000: DAL45K
+Fri Oct 30 20:02:40 2026: ATCRadioSimulation: FrequencyRxBegin event: 128325000
+Fri Oct 30 20:02:40 2026: ATCRadioSimulation: setTxRadio: 128325000 0
+Fri Oct 30 20:02:40 2026: ATCRadioSimulation: setGain: 128325000: 0.600000
+Fri Oct 30 20:02:40 2026: ATCRadioSimulation: setXcRadio: 128325000
+Fri Oct 30 20:02:40 2026: ATCRadioSimulation: setXcRadio: 128325000 1
+Fri Oct 30 20:02:40 2026: VoiceSession: postTransceiverUpdate
+Fri Oct 30 20:02:41 2026: ATCRadioSimulation: StationRxBegin event: 128325000: DLH480S
+Fri Oct 30 20:02:41 2026: ATCRadioSimulation: StationRxEnd event: 128325000: DLH480S
+Fri Oct 30 20:02:41 2026: ATCRadioSimulation: StationRxEnd event: 128325000: DAL45K
+Fri Oct 30 20:02:42 2026: ATCRadioSimulation: FrequencyRxEnd event: 128325000
+Fri Oct 30 20:02:42 2026: ATCRadioSimulation: StationRxBegin event: 128325000: TNK420B
+Fri Oct 30 20:02:42 2026: ATCRadioSimulation: StationRxBegin event: 128325000: DAL1495
+Fri Oct 30 20:02:42 2026: ATCRadioSimulation: FrequencyRxBegin event: 128325000
+Fri Oct 30 20:02:42 2026: ATCRadioSimulation: StationRxEnd event: 128325000: TNK420B
+Fri Oct 30 20:02:43 2026: ATCRadioSimulation: StationRxBegin event: 128325000: DAL1978
+Fri Oct 30 20:02:44 2026: ATCRadioSimulation: StationRxBegin event: 128325000: SWA3878
+Fri Oct 30 20:02:44 2026: ATCRadioSimulation: StationRxEnd event: 128325000: DAL1495
+Fri Oct 30 20:02:44 2026: ATCRadioSimulation: StationRxEnd event: 128325000: DAL1978
+Fri Oct 30 20:02:44 2026: afv::ATCClient: Voice Session Disconnected
+Fri Oct 30 20:02:44 2026: afv::ATCClient: Audio Stopped
+Fri Oct 30 20:02:44 2026: afv_native::ATCClient: Disconnected from AFV API Server.  Terminating sessions
+Fri Oct 30 20:02:44 2026: EventTransferManager: Destructor called
+Fri Oct 30 20:02:44 2026: EventTransferManager: Clearing pending transfers
+Fri Oct 30 20:02:44 2026: EventTransferManager: Shutdown completed

@@ -78,7 +78,43 @@ ilspycmd -p -o decompiled <dir>/Application/CRC.dll
 - CRC has an internal `EventBus` with `Publish`/`Subscribe`. It's another possible hook
   point if we ever run code inside CRC.
 
-### Getting transmit events without modifying CRC: the debug log
+### Getting transmit events without modifying CRC: `AFV.log` (VERIFIED, always on)
+
+**`afv_native` writes its own log, always on, with no flag needed.** CRC passes the path in
+through `AfvNative.Create(..., logFilePath)`. It's checked against a real session on
+2026-12-04.
+
+- Path: `%LOCALAPPDATA%\CRC\Logs\AFV.log`
+  (for example `C:\Users\matt\AppData\Local\CRC\Logs\AFV.log`)
+- **Never rotated:** about 3.2 GB of logs going back to Nov 2025 (CRC 2.8.3). A watcher must
+  seek to the end and follow the file (`tail -f` style), never read it all.
+- Line format: `<ctime-style local timestamp, 1 s resolution>: <component>: <message>`
+  ```
+  Fri Dec  4 22:39:46 2026: ATCRadioSimulation: StationRxBegin event: 135450000: N72JW
+  Fri Dec  4 22:39:47 2026: ATCRadioSimulation: StationRxEnd event: 135450000: N72JW
+  Fri Dec  4 22:39:47 2026: ATCRadioSimulation: StationRxBegin event: 135450000: SEA_16_CTR
+  Fri Oct 30 20:02:37 2026: ATCRadioSimulation: FrequencyRxBegin event: 128325000
+  ```
+  - Regex: `StationRx(Begin|End) event: (\d+): (\S+)$`. The frequency is in Hz.
+  - Notes on the timestamps: the day of the month is padded with a space (`Dec  4`), there's no
+    time zone, and the resolution is one second. Use the time the line arrives instead.
+  - **Several stations can be in `Begin` at once** (blocked or overlapping transmissions; seen
+    with 4 on 128.325 during an event). The UI should show all of them, not only the last one.
+  - Controller callsigns appear too (for example `SEA_16_CTR`, including my own position's
+    transmissions as other ATC hear them). Filter or style `_CTR`/`_APP`/`_TWR`/etc.
+    differently.
+  - A session starts with `FLAT: IMPL CRC <version> ...` and ends with
+    `EventTransferManager: Shutdown completed`. These are useful for resetting state.
+  - Most other lines are `MiniAudioAudioDevice:` noise.
+- On Linux, with the Windows partition mounted read-only:
+  `/mnt/Users/matt/AppData/Local/CRC/Logs/AFV.log`. It's useful as test data: a year of real
+  events to replay.
+
+### Alternative: CRC's own debug log (not needed)
+
+The Serilog log in the same folder is `Log<yyyyMMdd>.txt` (for example `Log20261204.txt`). It
+gets `StationRxBegin` lines only when CRC is launched with `--debug` (double dash; `-debug`
+didn't work). `AFV.log` makes this unnecessary. Original notes:
 
 `Vatsim.Nas.Crc/App.xaml.cs`:
 
@@ -93,11 +129,6 @@ ilspycmd -p -o decompiled <dir>/Application/CRC.dll
   `... [DBG] StationRxBegin: 132450000 AAL123` and `... [DBG] StationRxEnd: 132450000 AAL123`.
 - The install path defaults to `%LOCALAPPDATA%\CRC` (`App.xaml.cs:56`).
 
-**Not verified yet.** Launch CRC with `--debug`, listen to a busy frequency, and check the
-log for `StationRxBegin`.
-
-Because the log is rolled daily, the file name may get a date suffix (Serilog's
-`RollingInterval.Day` produces `LogYYYYMMDD.txt`). Watch for the newest file.
 
 Other launch arguments found: `--profile=...` and `--voiceServerUrl=...`.
 
@@ -117,8 +148,8 @@ zoom, pan).
 
 ## Approaches
 
-1. **Log-watching overlay** (recommended first step). Run CRC with `--debug`, watch the
-   newest `Log*.txt` for `StationRxBegin`/`StationRxEnd`, and show the current speaker's
+1. **Log-watching overlay** (recommended first step). Follow the end of `AFV.log` for
+   `StationRxBegin`/`StationRxEnd` (no launch flags needed), and show the current speaker's
    callsign in large text, with the last few speakers below, in an always-on-top window.
    Nothing is injected, so it survives most CRC updates and is the least likely to break
    VATSIM/vNAS rules.
