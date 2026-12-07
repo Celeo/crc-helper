@@ -13,6 +13,10 @@ last 30 seconds, newest at the top. It's a live, no-typing replacement for `.las
 └──────────────────────────────┘
 ```
 
+![](./images/screenshot_1.png)
+![](./images/screenshot_2.png)
+![](./images/screenshot_3.png)
+
 ## How it works
 
 CRC's voice library (`afv_native`) logs every transmission to
